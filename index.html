@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>T1 근무현황 받기</title>
+<style>
+  body { margin: 0; font-family: -apple-system, "Noto Sans KR", sans-serif; background: #fff8f5; color: #2a2125; }
+  .w { max-width: 420px; margin: 0 auto; padding: 48px 22px; text-align: center; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { font-size: 15px; line-height: 1.6; color: #6f6268; margin: 0 0 22px; }
+  a.btn { display: block; padding: 16px; border-radius: 14px; background: #e5576f; color: #fff; font-size: 18px; font-weight: 800; text-decoration: none; }
+  .s { margin-top: 26px; font-size: 13px; line-height: 1.6; color: #8a7d83; text-align: left; background: #fff; border: 1px solid #f0dde2; border-radius: 12px; padding: 12px 14px; }
+  .bad { color: #c0392b; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>T1 근무현황</h1>
+  <p id="msg">아래 버튼을 누르면 T1_근무표 앱에 이 현황이 들어가요.</p>
+  <a class="btn" id="go" href="#">앱에서 열기</a>
+  <div class="s">
+    · 버튼이 안 되면: 카톡에서 이 링크를 길게 눌러 <b>복사</b> → 앱 현황 탭 [공유] → [복사한 글 넣기]<br>
+    · 앱이 없으면: 카톡 메시지에 적힌 근무지별 이름을 보세요.<br>
+    · 이 페이지에는 아무것도 저장되지 않아요. 현황은 링크 안에만 들어 있어요.
+  </div>
+</div>
+<script>
+  // 링크 # 뒤의 코드를 앱으로 넘김 (앱 주소: t1geunmu://get?c=코드)
+  var c = (location.hash || "").replace(/^#/, "");
+  var ok = /^[A-Za-z0-9_\-.~]{4,4000}$/.test(c);
+  var go = document.getElementById("go");
+  if (!ok) {
+    document.getElementById("msg").innerHTML = '<span class="bad">링크에 현황 코드가 없어요.</span> 카톡에서 받은 링크를 그대로 눌러 주세요.';
+    go.style.display = "none";
+  } else {
+    var intent = "intent://get?c=" + c + "#Intent;scheme=t1geunmu;package=kr.roster.geunmu;end";
+    go.href = intent;
+    setTimeout(function () { try { location.href = intent; } catch (e) {} }, 300);   // 바로 열어보기 (안 되면 버튼)
+  }
+</script>
+</body>
+</html>
